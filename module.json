@@ -1,0 +1,17 @@
+{
+  "id": "neon-bazaar",
+  "title": "Neon Bazaar",
+  "description": "Street stalls, vending machines, online shops, corporate catalogs and black markets for Cyberpunk RED, with appraising and bargaining.",
+  "version": "0.1.0",
+  "manifest": "https://github.com/Januyt/N0nscience/releases/download/neon-bazaar-v0.1.0/module.json",
+  "download": "https://github.com/Januyt/N0nscience/releases/download/neon-bazaar-v0.1.0/neon-bazaar.zip",
+  "compatibility": { "minimum": "12", "verified": "12" },
+  "authors": [{ "name": "YOUR NAME" }],
+  "relationships": {
+    "systems": [{ "id": "cyberpunk-red-core", "type": "system", "compatibility": {} }]
+  },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/neon-bazaar.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "languages/en.json" }],
+  "socket": true
+}

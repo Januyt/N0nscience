@@ -1,0 +1,107 @@
+<section class="nb-shop" data-type="{{shop.type}}">
+{{#if missing}}
+  <p class="nb-empty">{{localize "NB.Missing"}}</p>
+{{else}}
+  <aside class="nb-side">
+    <div class="nb-portrait">
+      {{#if shop.img}}<img src="{{shop.img}}" alt="">{{else}}<i class="fa-solid {{typeIcon}}"></i>{{/if}}
+      {{#if editing}}<button type="button" class="nb-btn nb-pick" data-action="pickImage"><i class="fa-solid fa-image"></i> {{localize "NB.ChooseImage"}}</button>{{/if}}
+    </div>
+
+    {{#if editing}}
+      <label>{{localize "NB.Field.Name"}}<input type="text" data-field="name" value="{{shop.name}}"></label>
+      <label>{{localize "NB.Field.Type"}}<select data-field="type">{{selectOptions typeChoices selected=shop.type localize=true}}</select></label>
+      {{#if isStreet}}<label class="nb-check"><input type="checkbox" data-field="machine" {{checked shop.machine}}> {{localize "NB.Field.Machine"}}</label>{{/if}}
+      <label>{{localize "NB.Field.Owner"}}<input type="text" data-field="owner" value="{{shop.owner}}"></label>
+      <label>{{localize "NB.Field.Greeting"}}<textarea data-field="greeting" rows="3">{{shop.greeting}}</textarea></label>
+      <label>{{localize "NB.Field.Markup"}}<input type="number" data-field="markup" value="{{shop.markup}}" min="0" step="5"></label>
+      {{#if isCorp}}<label>{{localize "NB.Field.Brand"}}<input type="color" data-field="brand" value="{{shop.brand}}"></label>{{/if}}
+      <label class="nb-check"><input type="checkbox" data-field="published" {{checked shop.published}}> {{localize "NB.Field.Published"}}</label>
+
+      <fieldset>
+        <legend>{{localize "NB.Appraising"}}</legend>
+        <label class="nb-check"><input type="checkbox" data-field="appraise.enabled" {{checked shop.appraise.enabled}}> {{localize "NB.Field.Enabled"}}</label>
+        <label>{{localize "NB.Field.Skill"}}<input type="text" list="nb-skills" data-field="appraise.skill" value="{{shop.appraise.skill}}"></label>
+        <label>{{localize "NB.Field.DV"}}<input type="number" data-field="appraise.dv" value="{{shop.appraise.dv}}" min="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend>{{localize "NB.Bargaining"}}</legend>
+        <label class="nb-check"><input type="checkbox" data-field="bargain.enabled" {{checked shop.bargain.enabled}}> {{localize "NB.Field.Enabled"}}</label>
+        <label>{{localize "NB.Field.Skill"}}<input type="text" list="nb-skills" data-field="bargain.skill" value="{{shop.bargain.skill}}"></label>
+        <label>{{localize "NB.Field.DV"}}<input type="number" data-field="bargain.dv" value="{{shop.bargain.dv}}" min="0"></label>
+      </fieldset>
+      <datalist id="nb-skills">{{#each skills}}<option value="{{this}}">{{/each}}</datalist>
+    {{else}}
+      <h2>{{shop.name}}</h2>
+      <p class="nb-kind"><i class="fa-solid {{typeIcon}}"></i> {{localize typeLabel}}</p>
+      {{#if shop.owner}}<p class="nb-owner">{{shop.owner}}</p>{{/if}}
+      {{#if shop.greeting}}<blockquote>{{shop.greeting}}</blockquote>{{/if}}
+    {{/if}}
+  </aside>
+
+  <div class="nb-main">
+    <header class="nb-bar">
+      {{#if actors.length}}
+        <label class="nb-who">{{localize "NB.Shopping"}}
+          <select class="nb-actor">{{selectOptions actorOptions selected=actor.id}}</select>
+        </label>
+        <span class="nb-funds">{{localize "NB.Funds"}}:
+          {{#if funds}}<strong>{{funds}} Eb</strong>{{else}}{{localize "NB.FundsUnknown"}}{{/if}}</span>
+      {{else}}
+        <span class="nb-funds">{{localize "NB.NoActor"}}</span>
+      {{/if}}
+      {{#if isGM}}
+      <span class="nb-gm">
+        <button type="button" class="nb-btn" data-action="toggleEdit"><i class="fa-solid fa-pen"></i> {{#if editing}}{{localize "NB.Done"}}{{else}}{{localize "NB.Edit"}}{{/if}}</button>
+        <button type="button" class="nb-btn" data-action="copyLink" title="{{localize 'NB.CopyLink'}}"><i class="fa-solid fa-copy"></i></button>
+        <button type="button" class="nb-btn" data-action="sendLink" title="{{localize 'NB.SendLink'}}"><i class="fa-solid fa-paper-plane"></i></button>
+        <button type="button" class="nb-btn" data-action="resetLog" title="{{localize 'NB.ResetHaggling'}}"><i class="fa-solid fa-rotate-left"></i></button>
+      </span>
+      {{/if}}
+    </header>
+
+    <div class="nb-items nb-dropzone {{#if editing}}is-editing{{/if}}">
+      {{#if editing}}<p class="nb-hint"><i class="fa-solid fa-download"></i> {{localize "NB.DropHint"}}</p>{{/if}}
+      {{#each items}}
+      <article class="nb-item {{#if soldOut}}is-out{{/if}}">
+        <img src="{{img}}" alt="">
+        {{#if @root.editing}}
+          <div class="nb-edit">
+            <input type="text" data-field="items.{{id}}.name" value="{{name}}">
+            <div class="nb-row">
+              <label>{{localize "NB.Field.Price"}}<input type="number" data-field="items.{{id}}.price" value="{{basePrice}}" min="0"></label>
+              <label>{{localize "NB.Field.Qty"}}<input type="number" data-field="items.{{id}}.qty" value="{{qty}}" min="0" placeholder="∞"></label>
+              <label>{{localize "NB.TrueValue"}}<input type="number" data-field="items.{{id}}.trueValue" value="{{trueValue}}" min="0"></label>
+              <label class="nb-check"><input type="checkbox" data-field="items.{{id}}.hot" {{checked hot}}> {{localize "NB.Hot"}}</label>
+            </div>
+            <input type="text" data-field="items.{{id}}.note" value="{{note}}" placeholder="{{localize 'NB.Field.Note'}}">
+          </div>
+          <button type="button" class="nb-btn" data-action="removeItem" data-item="{{id}}" title="{{localize 'NB.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+        {{else}}
+          <div class="nb-info">
+            <h3>{{name}}</h3>
+            <p class="nb-tags">
+              {{#if appraised}}<span class="nb-tag ok">{{localize "NB.Appraised"}}</span>{{else if @root.canAppraise}}<span class="nb-tag">{{localize "NB.Unappraised"}}</span>{{/if}}
+              {{#if showHot}}<span class="nb-tag hot"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "NB.Hot"}}</span>{{/if}}
+              {{#if showTrue}}<span class="nb-tag">{{localize "NB.TrueValue"}} {{trueValue}} Eb</span>{{/if}}
+            </p>
+            {{#if showNote}}<p class="nb-note">{{note}}</p>{{/if}}
+          </div>
+          <div class="nb-buy">
+            <div class="nb-price">{{#if haggled}}<s>{{listPrice}}</s> {{/if}}{{price}} Eb</div>
+            <div class="nb-qty">{{#if inf}}{{localize "NB.Unlimited"}}{{else if soldOut}}{{localize "NB.SoldOut"}}{{else}}{{localize "NB.Stock"}} {{qty}}{{/if}}</div>
+            <div class="nb-actions">
+              {{#if canAppraise}}<button type="button" class="nb-btn" data-action="appraise" data-item="{{id}}">{{localize "NB.Appraise"}}</button>{{/if}}
+              {{#if canHaggle}}<button type="button" class="nb-btn" data-action="haggle" data-item="{{id}}">{{localize "NB.Haggle"}}</button>{{/if}}
+              <button type="button" class="nb-btn nb-primary" data-action="buy" data-item="{{id}}" {{#if soldOut}}disabled{{/if}}>{{localize "NB.Buy"}}</button>
+            </div>
+          </div>
+        {{/if}}
+      </article>
+      {{else}}
+        <p class="nb-empty">{{localize "NB.EmptyStock"}}</p>
+      {{/each}}
+    </div>
+  </div>
+{{/if}}
+</section>

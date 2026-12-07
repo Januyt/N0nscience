@@ -1,0 +1,30 @@
+<section class="nb-shop nb-list">
+  {{#if isGM}}
+  <header class="nb-bar">
+    <select name="newType">{{selectOptions typeChoices localize=true}}</select>
+    <button type="button" class="nb-btn nb-primary" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "NB.Create"}}</button>
+  </header>
+  {{/if}}
+  <div class="nb-items">
+    {{#each shops}}
+    <article class="nb-item" data-type="{{type}}" style="--nb-accent:{{accent}}">
+      {{#if img}}<img src="{{img}}" alt="">{{else}}<div class="nb-noimg"><i class="fa-solid {{icon}}"></i></div>{{/if}}
+      <div class="nb-info">
+        <h3>{{name}}</h3>
+        <p class="nb-tags"><span class="nb-tag"><i class="fa-solid {{icon}}"></i> {{localize label}}</span>
+          {{#if @root.isGM}}{{#unless published}}<span class="nb-tag">Hidden</span>{{/unless}}{{/if}}</p>
+      </div>
+      <div class="nb-actions">
+        <button type="button" class="nb-btn nb-primary" data-action="open" data-shop="{{id}}">{{localize "NB.Open"}}</button>
+        {{#if @root.isGM}}
+        <button type="button" class="nb-btn" data-action="place" data-shop="{{id}}" title="{{localize 'NB.PlaceOnScene'}}"><i class="fa-solid fa-location-dot"></i></button>
+        <button type="button" class="nb-btn" data-action="send" data-shop="{{id}}" title="{{localize 'NB.SendLink'}}"><i class="fa-solid fa-paper-plane"></i></button>
+        <button type="button" class="nb-btn" data-action="remove" data-shop="{{id}}" title="{{localize 'NB.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+        {{/if}}
+      </div>
+    </article>
+    {{else}}
+      <p class="nb-empty">{{localize "NB.NoShops"}}</p>
+    {{/each}}
+  </div>
+</section>
